@@ -6,6 +6,9 @@ description: >-
   stay aligned.
 category: product
 
+example:
+  prompt: "What changed in the billing redesign spec?"
+
 story:
   hero: "Never miss a spec change because someone forgot to ping you."
   subheadline: >-
