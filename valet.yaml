@@ -1,0 +1,72 @@
+name: notion-spec-changes
+display_name: Notion Spec Changes
+description: >-
+  Watches a defined set of Notion spec pages and posts a diff to
+  Slack whenever one really changes — what changed, who changed it,
+  and (when stated) why. Answers questions about the watched specs
+  on @mention.
+category: product
+
+story:
+  hero: "Never miss a spec change because someone forgot to ping you."
+  subheadline: >-
+    When a Notion product spec is edited, it posts the diff, who
+    changed it, and why — so design and eng stay aligned.
+  steps:
+    - role: trigger
+      title: "A spec is edited in Notion."
+      body: >-
+        No catalog webhook for Notion edits — the heartbeat polls
+        the watched pages every 10 minutes and notices the change.
+    - role: action
+      title: "It diffs the page and finds the editor."
+      body: >-
+        Snapshots the page text, diffs against the last snapshot,
+        and resolves the last editor and any stated rationale.
+      catalog: notion-mcp
+    - role: outcome
+      title: "A diff posted in Slack so design and eng stay aligned."
+      body: >-
+        Bulleted change list with the editor tagged and the page
+        linked — under 2,000 characters, capped at 5 bullets.
+      catalog: slack
+
+connectors:
+  - catalog: notion-mcp
+    description: >-
+      The Notion MCP server. The agent reads the watched spec pages
+      and their block trees, resolves the last editor, and (when a
+      Slack user explicitly asks) edits pages or posts comments.
+    secrets:
+      - slot: NOTION_TOKEN
+        description: >-
+          Internal integration token for your Notion workspace.
+          Create one in Settings → Connections → Develop your own
+          integrations, then share the spec pages or database with
+          the integration so it can read them.
+    ui:
+      headline: "Connect Notion."
+      blurb: >-
+        Paste an internal integration token and share the spec
+        pages (or a database of them) with that integration. The
+        agent uses it to read pages and resolve who edited what.
+      done_note: "Notion connected"
+
+channels:
+  - catalog: slack
+    description: >-
+      The agent gets its own Slack bot. Invite it to whichever
+      channels you want diff alerts in, and to any other channel
+      where teammates should be able to @mention it for ad-hoc
+      spec questions.
+    ui:
+      headline: "Give Spec Changes a Slack bot."
+      blurb: >-
+        The agent posts diff alerts to every channel you invite it
+        to. Invite it to one focused channel, or several — whatever
+        matches how your team works.
+      done_note: "Bot ready — invite it to a channel"
+
+  - type: heartbeat
+    every: 10m
+    description: "Polls the watched Notion spec pages every 10 minutes for real changes."
