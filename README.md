@@ -1,6 +1,6 @@
 # Notion Spec Changes
 
-When a Notion product spec is edited, it posts the diff, who changed it, and why — so design and eng stay aligned.
+Every day, diffs your watched Notion specs — who changed what and why — so design and eng stay aligned.
 
 ## Prerequisites
 - A [Notion](https://notion.so) workspace with an internal integration that has read access to the spec pages or database you want watched

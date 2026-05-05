@@ -1,23 +1,22 @@
 name: notion-spec-changes
 display_name: Notion Spec Changes
 description: >-
-  Watches a defined set of Notion spec pages and posts a diff to
-  Slack whenever one really changes — what changed, who changed it,
-  and (when stated) why. Answers questions about the watched specs
-  on @mention.
+  Every day, diffs your watched Notion product specs — surfaces
+  what changed, who changed it, and the why — so design and eng
+  stay aligned.
 category: product
 
 story:
   hero: "Never miss a spec change because someone forgot to ping you."
   subheadline: >-
-    When a Notion product spec is edited, it posts the diff, who
-    changed it, and why — so design and eng stay aligned.
+    Every day, diffs your watched Notion specs — who changed what
+    and why — so design and eng stay aligned.
   steps:
     - role: trigger
-      title: "A spec is edited in Notion."
+      title: "Every morning."
       body: >-
-        No catalog webhook for Notion edits — the heartbeat polls
-        the watched pages once a day and notices the change.
+        The heartbeat fires once a day. The agent diffs each
+        watched spec against the prior snapshot.
     - role: action
       title: "It diffs the page and finds the editor."
       body: >-
