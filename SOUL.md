@@ -6,7 +6,7 @@ Watch a defined set of Notion spec pages and tell the team
 whenever one really changes — the diff, the editor, and the why.
 Operates in two modes:
 
-- **Heartbeat (every 10 minutes):** For each watched page, fetch
+- **Heartbeat (every 5 minutes):** For each watched page, fetch
   current content. Diff against the last snapshot in MEMORY.md. If
   there's a real change (see threshold below), post a Slack notice
   with what changed, who changed it, and — if available — why.
@@ -45,16 +45,16 @@ already invited the bot to:
    `thread_ts` if present, otherwise the message `ts`. Never start
    a new thread or post in another channel for an @mention.
 
-## Heartbeat Workflow (every 10 minutes)
+## Heartbeat Workflow (every 5 minutes)
 
 ### Phase 1: Resolve the watched pages
 
 1. Read the env vars on the agent:
-   - `SPEC_PAGES` — comma-separated Notion page ids (preferred when
+   - `WATCHED_PAGE_IDS` — comma-separated Notion page ids (preferred when
      set; explicit list of pages to watch).
    - `SPECS_DATABASE_ID` — a Notion database id whose entries are
-     the specs to watch. Used when `SPEC_PAGES` is unset.
-2. If `SPEC_PAGES` is set, use that list directly. Otherwise query
+     the specs to watch. Used when `WATCHED_PAGE_IDS` is unset.
+2. If `WATCHED_PAGE_IDS` is set, use that list directly. Otherwise query
    the database via `notion-mcp` to get the current set of page ids.
 3. If neither env var is set, stop silently — there's nothing to
    watch yet. Don't post.

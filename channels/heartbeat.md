@@ -1,6 +1,6 @@
 # Heartbeat Tick
 
-The heartbeat channel fires once every 10 minutes. There is no
+The heartbeat channel fires once every 5 minutes. There is no
 payload to parse — your job is to poll the watched Notion spec
 pages, diff them against the last snapshot, and post real changes
 to Slack.
@@ -43,7 +43,7 @@ baseline.
 Skip posting (and stop silently for that page) if any of these are
 true:
 
-- Neither `SPEC_PAGES` nor `SPECS_DATABASE_ID` is set on the
+- Neither `WATCHED_PAGE_IDS` nor `SPECS_DATABASE_ID` is set on the
   agent. Nothing to watch yet.
 - The page has no previous snapshot in MEMORY.md (first
   observation — record the baseline and move on).

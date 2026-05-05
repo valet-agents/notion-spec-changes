@@ -9,7 +9,7 @@ When a Notion product spec is edited, it posts the diff, who changed it, and why
 <table>
   <tr>
     <td><strong>CHANNELS</strong></td>
-    <td><code>slack</code> · <code>heartbeat</code> — every 10m</td>
+    <td><code>slack</code> · <code>heartbeat</code> — every 5m</td>
   </tr>
   <tr>
     <td><strong>CONNECTORS</strong></td>
