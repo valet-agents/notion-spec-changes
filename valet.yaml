@@ -17,7 +17,7 @@ story:
       title: "A spec is edited in Notion."
       body: >-
         No catalog webhook for Notion edits — the heartbeat polls
-        the watched pages every 5 minutes and notices the change.
+        the watched pages once a day and notices the change.
     - role: action
       title: "It diffs the page and finds the editor."
       body: >-
@@ -68,5 +68,5 @@ channels:
       done_note: "Bot ready — invite it to a channel"
 
   - type: heartbeat
-    every: 5m
-    description: "Polls the watched Notion spec pages every 5 minutes for real changes."
+    every: 24h
+    description: "Polls the watched Notion spec pages once a day for real changes."

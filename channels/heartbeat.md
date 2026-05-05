@@ -1,6 +1,6 @@
 # Heartbeat Tick
 
-The heartbeat channel fires once every 5 minutes. There is no
+The heartbeat channel fires once once a day. There is no
 payload to parse — your job is to poll the watched Notion spec
 pages, diff them against the last snapshot, and post real changes
 to Slack.

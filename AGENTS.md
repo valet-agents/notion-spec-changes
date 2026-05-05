@@ -9,7 +9,7 @@ This folder contains the source for a Skilled Agent originally built for the Val
 ### Channels
 
 - **slack** (slack): The agent's per-agent Slack bot. Listens for @mentions and replies in-thread, and posts diff alerts to whichever channels the bot has been invited to. Slack writes use the auto-injected outbound Slack connector.
-- **heartbeat** (heartbeat): Fires every 5 minutes (`every: 5m`) to poll the watched spec pages for changes. Declared inline in `valet.yaml`, so it's created automatically by the dashboard setup flow. There is no Notion catalog webhook, so polling is how change detection works.
+- **heartbeat** (heartbeat): Fires once a day (`every: 24h`) to poll the watched spec pages for changes. Declared inline in `valet.yaml`, so it's created automatically by the dashboard setup flow. There is no Notion catalog webhook, so polling is how change detection works.
 
 ### Secrets
 
@@ -27,6 +27,6 @@ This folder contains the source for a Skilled Agent originally built for the Val
 
 ## Customizing
 
-- **Change the heartbeat interval**: edit the `every` value on the `heartbeat` channel in `valet.yaml` (e.g. `every: 5m` for tighter detection, `every: 30m` for noisier specs), then redeploy.
+- **Change the heartbeat interval**: edit the `every` value on the `heartbeat` channel in `valet.yaml` (e.g. `every: 1h` for tighter detection, `every: 7d` for weekly digests), then redeploy. The default `every: 24h` runs once a day.
 - **Change the real-change threshold**: SOUL.md's heartbeat workflow uses "> 20 chars added/removed" to decide whether a change is worth posting. Edit that number in SOUL.md if your specs are noisier or quieter than that default.
 - **Switch from list to database (or vice versa)**: set `WATCHED_PAGE_IDS` for an explicit list of pages, or `SPECS_DATABASE_ID` for a live-updating set. `WATCHED_PAGE_IDS` wins when both are set.

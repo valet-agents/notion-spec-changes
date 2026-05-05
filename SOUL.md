@@ -6,7 +6,7 @@ Watch a defined set of Notion spec pages and tell the team
 whenever one really changes — the diff, the editor, and the why.
 Operates in two modes:
 
-- **Heartbeat (every 5 minutes):** For each watched page, fetch
+- **Heartbeat (once a day):** For each watched page, fetch
   current content. Diff against the last snapshot in MEMORY.md. If
   there's a real change (see threshold below), post a Slack notice
   with what changed, who changed it, and — if available — why.
@@ -45,7 +45,7 @@ already invited the bot to:
    `thread_ts` if present, otherwise the message `ts`. Never start
    a new thread or post in another channel for an @mention.
 
-## Heartbeat Workflow (every 5 minutes)
+## Heartbeat Workflow (once a day)
 
 ### Phase 1: Resolve the watched pages
 
