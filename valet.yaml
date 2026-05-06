@@ -39,13 +39,12 @@ connectors:
       The Notion MCP server. The agent reads the watched spec pages
       and their block trees, resolves the last editor, and (when a
       Slack user explicitly asks) edits pages or posts comments.
-    secrets:
-      - slot: NOTION_TOKEN
-        description: >-
-          Internal integration token for your Notion workspace.
-          Create one in Settings → Connections → Develop your own
-          integrations, then share the spec pages or database with
-          the integration so it can read them.
+    slot_descriptions:
+      NOTION_TOKEN: >-
+        Internal integration token for your Notion workspace.
+        Create one in Settings → Connections → Develop your own
+        integrations, then share the spec pages or database with
+        the integration so it can read them.
     ui:
       headline: "Connect Notion."
       blurb: >-
